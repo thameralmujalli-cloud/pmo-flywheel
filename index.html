@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMO Flywheel Self-Assessment | Thamer AlMujalli</title>
+<meta name="description" content="Rate your PMO across the 10-step Value-Generating Flywheel. Based on PMI PMO Practice Guide (2025).">
+<meta property="og:title" content="PMO Flywheel Self-Assessment">
+<meta property="og:description" content="How mature is your PMO? Rate yourself across the 10 flywheel steps from the PMI Practice Guide (2025).">
+<meta property="og:type" content="website">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Calibri,'Segoe UI',system-ui,sans-serif;background:#EFF2F6;min-height:100vh;color:#1A2332}
+.header{background:#1A2332;padding:24px 32px;border-bottom:4px solid #0D8B8B}
+.header-tag{font-size:11px;color:#0D8B8B;letter-spacing:3px;font-weight:600;margin-bottom:4px}
+.header-title{font-size:26px;color:#fff;font-weight:700}
+.header-sub{font-size:13px;color:#8A95A5;margin-top:4px}
+.container{padding:24px;max-width:720px;margin:0 auto}
+.progress-wrap{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.progress-bar{flex:1;height:6px;background:#E2E8F0;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:#0D8B8B;border-radius:3px;transition:width .3s}
+.progress-text{font-size:12px;color:#8A95A5;font-weight:600;white-space:nowrap}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
+.dot{width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;font-weight:700;font-size:13px;transition:all .2s;font-family:inherit}
+.card{background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden;margin-bottom:24px}
+.card-header{padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+.card-stage{font-size:11px;color:rgba(255,255,255,.7);font-weight:600}
+.card-name{font-size:20px;color:#fff;font-weight:700;margin-top:2px}
+.card-body{padding:24px}
+.question{font-size:16px;font-weight:600;margin-bottom:20px;line-height:1.5}
+.levels{display:flex;flex-direction:column;gap:8px}
+.level-btn{display:flex;align-items:center;gap:12px;padding:12px 16px;border:2px solid #E2E8F0;border-radius:8px;background:#FAFBFC;cursor:pointer;text-align:left;transition:all .2s;font-family:inherit;width:100%}
+.level-btn:hover{border-color:#bbb}
+.level-btn.selected{background:var(--sel-bg);border-color:var(--sel-color)}
+.level-emoji{font-size:20px;flex-shrink:0}
+.level-label{font-size:14px;font-weight:600}
+.level-desc{font-size:11px;color:#8A95A5;margin-top:2px}
+.tip-box{margin-top:20px;background:#E0F5F2;border-left:3px solid #0D8B8B;padding:10px 14px;border-radius:4px}
+.tip-tag{font-size:11px;font-weight:700;color:#0D8B8B;margin-bottom:2px}
+.tip-text{font-size:12px;color:#4A5568;line-height:1.5}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.btn{padding:10px 24px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-outline{border:1px solid #E2E8F0;background:#fff;color:#4A5568}
+.btn-outline:disabled{color:#ccc;cursor:default}
+.btn-primary{border:none;background:#0D8B8B;color:#fff}
+.btn-primary:disabled{background:#ccc;cursor:default}
+.btn-primary:hover:not(:disabled){background:#0A6E6E}
+.footer-text{text-align:center;font-size:11px;color:#8A95A5;padding:16px 0}
+
+/* Results */
+.results-grid{display:flex;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+.score-card{flex:1 1 260px;background:#fff;border-radius:8px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.score-big{font-size:52px;font-weight:700}
+.score-unit{font-size:20px;color:#8A95A5}
+.score-label{font-size:18px;font-weight:700;margin-bottom:8px}
+.score-desc{font-size:13px;color:#4A5568;line-height:1.5}
+.radar-card{flex:1 1 380px;background:#fff;border-radius:8px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.section{background:#fff;border-radius:8px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:24px}
+.section-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.section-sub{font-size:12px;color:#8A95A5;margin-bottom:16px}
+.stages-row{display:flex;gap:12px;flex-wrap:wrap}
+.stage-card{flex:1 1 130px;background:#FAFBFC;border-radius:6px;padding:14px}
+.stage-label{font-size:11px;font-weight:700;margin-bottom:4px}
+.stage-score{font-size:28px;font-weight:700;color:#1A2332}
+.stage-steps{font-size:10px;color:#8A95A5}
+.stage-bar{margin-top:8px;height:6px;background:#E2E8F0;border-radius:3px;overflow:hidden}
+.stage-bar-fill{height:100%;border-radius:3px;transition:width .5s}
+.improve-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.improve-num{width:32px;height:32px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.improve-tip{font-size:12px;color:#4A5568;margin-top:4px;line-height:1.5;background:#E0F5F2;padding:8px 12px;border-radius:4px;border-left:3px solid #0D8B8B}
+.score-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F5F5F5}
+.score-dot{width:26px;height:26px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0}
+.score-name{flex:1;font-size:13px;font-weight:600}
+.score-stage{font-size:11px;color:#8A95A5;margin-right:8px}
+.score-blocks{display:flex;gap:3px}
+.score-block{width:18px;height:18px;border-radius:3px}
+.radar-svg{width:100%;max-width:340px;margin:0 auto;display:block}
+.share-box{background:#1A2332;border-radius:8px;padding:24px;text-align:center;margin-bottom:24px}
+.share-title{font-size:18px;color:#fff;font-weight:700;margin-bottom:8px}
+.share-desc{font-size:13px;color:#8A95A5;margin-bottom:16px}
+.share-btn{display:inline-block;padding:12px 32px;background:#0A66C2;color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
+.share-btn:hover{background:#004182}
+.copy-btn{display:inline-block;padding:10px 24px;background:#0D8B8B;color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;margin-top:10px;font-family:inherit}
+@media(max-width:600px){.header{padding:16px 20px}.container{padding:16px}.header-title{font-size:22px}.card-name{font-size:17px}.question{font-size:15px}.results-grid{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">PMO MINDSET SERIES</div>
+  <div class="header-title" id="pageTitle">PMO Flywheel Self-Assessment</div>
+  <div class="header-sub">Rate your PMO across the 10 flywheel steps · Based on PMI Practice Guide (2025)</div>
+</div>
+
+<div class="container" id="app"></div>
+
+<script>
+const STEPS = [
+  {id:1,name:"Awareness Building",stage:"Exploration",color:"#C84040",
+   q:"How well does your organization understand what the PMO does and the value it brings?",
+   low:"Most teams don't know the PMO exists or what it offers.",
+   high:"The PMO is recognized as a strategic partner across the organization.",
+   tip:"Start with visibility — not templates. Communicate before you standardize."},
+  {id:2,name:"Needs Assessment",stage:"Exploration",color:"#E09040",
+   q:"How effectively does your PMO identify and document customer needs and pain points?",
+   low:"We assume what customers need without structured discovery.",
+   high:"We conduct regular, data-driven assessments tied to strategic goals.",
+   tip:"The civil team needs faster approvals. Procurement needs lead-time visibility. Discover their real pain points."},
+  {id:3,name:"Value Proposition",stage:"Design",color:"#0D8B8B",
+   q:"Can your PMO clearly articulate WHY customers should engage with its services?",
+   low:"We don't have a clear value proposition — we just 'manage projects.'",
+   high:"Our value proposition is compelling, documented, and resonates with executives.",
+   tip:"Translate needs into a narrative that connects PMO services to business outcomes."},
+  {id:4,name:"Service Development",stage:"Design",color:"#2B4066",
+   q:"How well-designed are your PMO services with clear SLAs, KPIs, and delivery models?",
+   low:"Services are informal with no defined standards or specifications.",
+   high:"Each service has detailed specs, SLAs, KPIs, and a clear delivery approach.",
+   tip:"Define a spectrum from full-service to self-service for each offering."},
+  {id:5,name:"Service Onboarding",stage:"Deployment",color:"#0A6E6E",
+   q:"How smoothly do new PMO services get adopted by their intended users?",
+   low:"We launch services with minimal training — adoption is always a struggle.",
+   high:"We have structured onboarding with training, change management, and support.",
+   tip:"A well-executed onboarding builds credibility. Address resistance early."},
+  {id:6,name:"Service Operation",stage:"Deployment",color:"#C84040",
+   q:"How consistently does your PMO deliver its services at the expected quality level?",
+   low:"Service delivery is inconsistent — quality depends on who's running it.",
+   high:"We deliver reliably per defined processes, meeting SLAs consistently.",
+   tip:"This is where promises become reality. Track document turnaround and RFI response times."},
+  {id:7,name:"Service Monitoring",stage:"Enhancement",color:"#E09040",
+   q:"Does your PMO systematically track and measure service performance?",
+   low:"We don't measure service performance — we just react to complaints.",
+   high:"We have real-time dashboards tracking KPIs and SLA compliance.",
+   tip:"If you can't measure it, you can't defend it. Monitor outputs AND outcomes."},
+  {id:8,name:"Service Improvement",stage:"Enhancement",color:"#0D8B8B",
+   q:"How actively does your PMO enhance service maturity based on data and feedback?",
+   low:"We rarely update our services — they've been the same for years.",
+   high:"We continuously refine, retire, or redesign services based on maturity assessments.",
+   tip:"Elevate from basic functions to sophisticated services. Benchmark against standards."},
+  {id:9,name:"Value Delivery",stage:"Realization",color:"#2B4066",
+   q:"Can your PMO demonstrate tangible, measurable impact on organizational success?",
+   low:"We can't quantify the PMO's impact beyond 'we manage projects.'",
+   high:"We track and report specific metrics showing PMO contributions to business outcomes.",
+   tip:"Don't wait for year-end. Show how your risk register saved 3 weeks on that project."},
+  {id:10,name:"Value Recognition",stage:"Realization",color:"#6B46A0",
+   q:"Do your customers actually perceive and acknowledge the value the PMO delivers?",
+   low:"Even when we deliver value, nobody notices or credits the PMO.",
+   high:"Customers actively recognize our contributions and advocate for the PMO.",
+   tip:"Value delivered but not perceived is value wasted. Close the perception gap."}
+];
+const STAGE_COLORS={"Exploration":"#C84040","Design":"#E09040","Deployment":"#0D8B8B","Enhancement":"#2B4066","Realization":"#6B46A0"};
+const LEVELS=[{v:1,l:"Not started",e:"🔴"},{v:2,l:"Beginning",e:"🟠"},{v:3,l:"Developing",e:"🟡"},{v:4,l:"Established",e:"🔵"},{v:5,l:"Optimizing",e:"🟢"}];
+const STAGES_ORDER=["Exploration","Design","Deployment","Enhancement","Realization"];
+
+// ===== GOOGLE SHEETS INTEGRATION =====
+// To collect data, set up a Google Apps Script web app and paste the URL below:
+const GOOGLE_SHEET_URL = ""; // e.g. "https://script.google.com/macros/s/YOUR_ID/exec"
+
+let scores={}, currentStep=0, view="assess";
+const app=document.getElementById("app");
+
+function getMaturity(avg){
+  if(avg<=1.5)return{l:"Not Started",c:"#C84040",d:"Your PMO flywheel hasn't begun spinning. Focus on awareness and needs discovery first."};
+  if(avg<=2.5)return{l:"Beginning",c:"#E09040",d:"Early momentum. You're aware of gaps — now build the value proposition and start designing services."};
+  if(avg<=3.5)return{l:"Developing",c:"#E09040",d:"The flywheel is turning. Strengthen service delivery and start monitoring performance systematically."};
+  if(avg<=4.5)return{l:"Established",c:"#0D8B8B",d:"Strong momentum. Focus on closing the value perception gap and continuous improvement."};
+  return{l:"Optimizing",c:"#0A6E6E",d:"Your flywheel is in full motion. Sustain momentum, innovate, and help others learn from your model."};
+}
+
+function submitToSheet(data){
+  if(!GOOGLE_SHEET_URL)return;
+  try{fetch(GOOGLE_SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});}catch(e){}
+}
+
+function buildRadarSVG(scores){
+  const cx=170,cy=170,r=130,n=10;
+  const angleStep=(2*Math.PI)/n;
+  const startAngle=-Math.PI/2;
+  let gridLines="",labels="",dataPath="",dataDots="";
+  for(let ring=1;ring<=5;ring++){
+    const rr=(ring/5)*r;
+    let pts=[];
+    for(let i=0;i<n;i++){const a=startAngle+i*angleStep;pts.push(`${cx+rr*Math.cos(a)},${cy+rr*Math.sin(a)}`);}
+    gridLines+=`<polygon points="${pts.join(" ")}" fill="none" stroke="#E2E8F0" stroke-width="1"/>`;
+  }
+  let dataPts=[];
+  for(let i=0;i<n;i++){
+    const a=startAngle+i*angleStep;
+    const s=scores[STEPS[i].id]||0;
+    const pr=(s/5)*r;
+    const x=cx+pr*Math.cos(a), y=cy+pr*Math.sin(a);
+    dataPts.push(`${x},${y}`);
+    dataDots+=`<circle cx="${x}" cy="${y}" r="4" fill="#0D8B8B"/>`;
+    const lx=cx+(r+18)*Math.cos(a), ly=cy+(r+18)*Math.sin(a);
+    const anchor=Math.abs(a-(-Math.PI/2))<0.1||Math.abs(a-Math.PI/2)<0.1?"middle":Math.cos(a)>0?"start":"end";
+    labels+=`<text x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle" font-size="9" fill="#4A5568" font-weight="600">${STEPS[i].id}</text>`;
+    gridLines+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*Math.cos(a)}" y2="${cy+r*Math.sin(a)}" stroke="#E2E8F0" stroke-width="0.5"/>`;
+  }
+  dataPath=`<polygon points="${dataPts.join(" ")}" fill="rgba(13,139,139,0.2)" stroke="#0D8B8B" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 340 340" class="radar-svg">${gridLines}${dataPath}${dataDots}${labels}</svg>`;
+}
+
+function render(){
+  if(view==="results")return renderResults();
+  const step=STEPS[currentStep];
+  const progress=Object.keys(scores).length;
+  let html=`
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" style="width:${(progress/10)*100}%"></div></div>
+      <div class="progress-text">${progress}/10</div>
+    </div>
+    <div class="dots">${STEPS.map((s,i)=>{
+      const active=currentStep===i, done=scores[s.id];
+      return`<button class="dot" onclick="goStep(${i})" style="background:${active?s.color:done?s.color+'40':'#E2E8F0'};color:${active?'#fff':done?s.color:'#8A95A5'};${active?'outline:2px solid '+s.color+';outline-offset:2px':''}">${s.id}</button>`;
+    }).join("")}</div>
+    <div class="card">
+      <div class="card-header" style="background:${step.color}">
+        <div><div class="card-stage">STEP ${step.id} OF 10 — ${step.stage.toUpperCase()} STAGE</div>
+        <div class="card-name">${step.name}</div></div>
+      </div>
+      <div class="card-body">
+        <div class="question">${step.q}</div>
+        <div class="levels">${LEVELS.map(lv=>{
+          const sel=scores[step.id]===lv.v;
+          return`<button class="level-btn${sel?' selected':''}" style="--sel-bg:${step.color}15;--sel-color:${step.color}" onclick="setScore(${step.id},${lv.v})">
+            <span class="level-emoji">${lv.e}</span>
+            <div><div class="level-label" style="color:${sel?step.color:'#1A2332'}">${lv.v} — ${lv.l}</div>
+            ${lv.v===1?`<div class="level-desc">${step.low}</div>`:lv.v===5?`<div class="level-desc">${step.high}</div>`:''}</div>
+          </button>`;
+        }).join("")}</div>
+        <div class="tip-box"><div class="tip-tag">CONSTRUCTION CONTEXT</div><div class="tip-text">${step.tip}</div></div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn btn-outline" ${currentStep===0?'disabled':''} onclick="goStep(${currentStep-1})">← Previous</button>
+      ${currentStep<9?`<button class="btn btn-primary" onclick="goStep(${currentStep+1})">Next Step →</button>`:
+      `<button class="btn btn-primary" ${progress<10?'disabled':''} onclick="showResults()">${progress>=10?'View Results →':`Answer all 10 (${10-progress} left)`}</button>`}
+    </div>`;
+  app.innerHTML=html+`<div class="footer-text">Thamer AlMujalli | PMO-CP · PMI-CP · PMP · P6 | Ref: PMI PMO Practice Guide (2025)</div>`;
+}
+
+function renderResults(){
+  document.getElementById("pageTitle").textContent="Your Flywheel Assessment Results";
+  const vals=Object.values(scores);
+  const avg=vals.reduce((a,b)=>a+b,0)/10;
+  const m=getMaturity(avg);
+  const stageAvgs=STAGES_ORDER.map(stage=>{
+    const ss=STEPS.filter(s=>s.stage===stage);
+    const a=ss.map(s=>scores[s.id]||0).reduce((a,b)=>a+b,0)/ss.length;
+    return{stage,avg:a,steps:ss};
+  });
+  const weakest=[...STEPS].sort((a,b)=>(scores[a.id]||0)-(scores[b.id]||0)).slice(0,3);
+
+  // Build share text
+  const shareText=`🎯 My PMO Flywheel Score: ${avg.toFixed(1)}/5 (${m.l})\n\n${STEPS.map(s=>`${s.id>9?'':'0'}${s.id}. ${s.name}: ${'█'.repeat(scores[s.id])}${'░'.repeat(5-scores[s.id])} ${scores[s.id]}/5`).join('\n')}\n\nTake the assessment yourself 👇\n#PMO #PMOMindset #PMI #ProjectManagement #ValueRing #Construction`;
+
+  let html=`
+    <div class="results-grid">
+      <div class="score-card" style="border-top:4px solid ${m.c}">
+        <div style="font-size:13px;color:#8A95A5;font-weight:600;margin-bottom:8px">OVERALL MATURITY</div>
+        <div class="score-big" style="color:${m.c}">${avg.toFixed(1)}<span class="score-unit">/5</span></div>
+        <div class="score-label" style="color:${m.c}">${m.l}</div>
+        <div class="score-desc">${m.d}</div>
+      </div>
+      <div class="radar-card">${buildRadarSVG(scores)}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Stage Breakdown</div>
+      <div style="margin-top:12px" class="stages-row">${stageAvgs.map(sa=>`
+        <div class="stage-card" style="border-left:4px solid ${STAGE_COLORS[sa.stage]}">
+          <div class="stage-label" style="color:${STAGE_COLORS[sa.stage]}">${sa.stage.toUpperCase()}</div>
+          <div class="stage-score">${sa.avg.toFixed(1)}</div>
+          <div class="stage-steps">Steps ${sa.steps.map(s=>s.id).join(' & ')}</div>
+          <div class="stage-bar"><div class="stage-bar-fill" style="width:${(sa.avg/5)*100}%;background:${STAGE_COLORS[sa.stage]}"></div></div>
+        </div>`).join("")}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Top 3 Areas to Improve</div>
+      <div class="section-sub">Focus here to get your flywheel spinning faster.</div>
+      ${weakest.map((w,i)=>`
+        <div class="improve-item" ${i<2?'style="border-bottom:1px solid #EFF2F6"':''}>
+          <div class="improve-num" style="background:${w.color}">${w.id}</div>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:700">Step ${w.id}: ${w.name} <span style="font-weight:400;color:#8A95A5;font-size:12px">— scored ${scores[w.id]}/5</span></div>
+            <div class="improve-tip">${w.tip}</div>
+          </div>
+        </div>`).join("")}
+    </div>
+
+    <div class="section">
+      <div class="section-title">Full Scorecard</div>
+      <div style="margin-top:12px">${STEPS.map(s=>`
+        <div class="score-row">
+          <div class="score-dot" style="background:${s.color}">${s.id}</div>
+          <div class="score-name">${s.name}</div>
+          <div class="score-stage">${s.stage}</div>
+          <div class="score-blocks">${[1,2,3,4,5].map(v=>`<div class="score-block" style="background:${v<=scores[s.id]?s.color:'#E2E8F0'}"></div>`).join("")}</div>
+        </div>`).join("")}</div>
+    </div>
+
+    <div class="share-box">
+      <div class="share-title">Share Your Results on LinkedIn</div>
+      <div class="share-desc">Let others know where your PMO stands — and challenge them to take the assessment.</div>
+      <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}" target="_blank" rel="noopener">Share on LinkedIn</a>
+      <br><button class="copy-btn" onclick="copyResults()">📋 Copy Results Text</button>
+      <textarea id="shareText" style="position:absolute;left:-9999px">${shareText}</textarea>
+    </div>
+
+    <div style="text-align:center;margin-bottom:32px">
+      <button class="btn btn-primary" onclick="resetAll()">↻ Retake Assessment</button>
+    </div>`;
+
+  app.innerHTML=html+`<div class="footer-text">Thamer AlMujalli | PMO-CP · PMI-CP · PMP · P6 | Ref: PMI PMO Practice Guide (2025)</div>`;
+
+  // Submit data to Google Sheets
+  submitToSheet({
+    timestamp: new Date().toISOString(),
+    overall: avg.toFixed(1),
+    maturity: m.l,
+    ...Object.fromEntries(STEPS.map(s=>[`step_${s.id}_${s.name.replace(/\s+/g,'_')}`, scores[s.id]])),
+    weakest_area: weakest[0].name,
+    industry: "Construction & Infrastructure"
+  });
+}
+
+function setScore(id,v){scores[id]=v;render();}
+function goStep(i){currentStep=Math.max(0,Math.min(9,i));render();}
+function showResults(){view="results";render();window.scrollTo(0,0);}
+function resetAll(){scores={};currentStep=0;view="assess";document.getElementById("pageTitle").textContent="PMO Flywheel Self-Assessment";render();window.scrollTo(0,0);}
+function copyResults(){const t=document.getElementById("shareText");t.style.left="0";t.select();document.execCommand("copy");t.style.left="-9999px";const btn=document.querySelector(".copy-btn");btn.textContent="✅ Copied!";setTimeout(()=>btn.textContent="📋 Copy Results Text",2000);}
+
+render();
+</script>
+</body>
+</html>
